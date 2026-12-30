@@ -116,7 +116,7 @@ ul::-webkit-scrollbar { display: none; }
   .stage { min-height: 0; gap: clamp(8px, 2vh, 14px); padding: clamp(12px, 3vh, 20px) 18px; }
   .art { width: min(100%, 320px, 30dvh); min-width: 0; }
   canvas { height: clamp(16px, 4dvh, 40px); }
-  .extras input { max-width: 100px; }
+  .extras input { max-width: 140px; }
   .queue { top: 10px; right: 10px; bottom: 10px; width: calc(100vw - 20px); }
 }
 
