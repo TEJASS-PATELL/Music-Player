@@ -12,6 +12,7 @@ const SONGS = [
   ["Crazy 4 U", "Kunwarr & Dishant", "Crazy4U.mp3", "2:00", "#00f2ff", "/music/Crazy4U-cover.jpg"],
   ["Piche Tere", "Kunwarr", "Piche Tere_320(KoshalWorld.Com).mp3", "2:00", "#ff00b3", "/music/PicheTere-cover.svg"],
   ["Why", "Kunwarr & Dishant", "Why(KoshalWorld.Com).mp3", "2:38", "#b7ff00", "/music/Why-cover.jpg"],
+  ["Nishani", "Rishi Roy", "Nishani-Rishi-Roy.mp3", "2:48", "#3c00ff", "/music/Nishani-cover.svg"],
 ].map(([name, artist, file, length, accent, image]) => ({
   name, artist, length, accent, image, url: `/music/${encodeURI(file)}`,
 }));
