@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#311733"/>
+      <stop offset="1" stop-color="#d94d80"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#ffc0d1" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffc0d1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" rx="40" fill="url(#bg)"/>
+  <circle cx="430" cy="170" r="205" fill="url(#glow)"/>
+  <circle cx="300" cy="300" r="166" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2"/>
+  <circle cx="300" cy="300" r="132" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M75 354c66-68 116 68 182 0s116 68 182 0 65 0 86 0" fill="none" stroke="#ffe8ef" stroke-linecap="round" stroke-width="10" opacity=".8"/>
+  <text x="300" y="246" fill="#fff" font-family="Arial,sans-serif" font-size="25" letter-spacing="9" text-anchor="middle" opacity=".78">KUNWARR</text>
+  <text x="300" y="310" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700" text-anchor="middle">Piche Tere</text>
+  <text x="300" y="352" fill="#ffe8ef" font-family="Arial,sans-serif" font-size="20" letter-spacing="5" text-anchor="middle" opacity=".75">SINGLE</text>
+</svg>

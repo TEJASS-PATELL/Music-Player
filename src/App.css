@@ -98,11 +98,11 @@ ul { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style
   .brand { font-size: 20px; }
   .add { padding: 7px 10px; }
   .playlist-toggle { width: 36px; height: 36px; }
-  .stage { gap: 6px; padding: 8px 14px; }
-  .art { width: min(100%, 24dvh); }
-  canvas { height: 14px; }
-  .controls button { width: 38px; height: 38px; font-size: 20px; }
-  .controls .play { width: 52px; height: 52px; font-size: 28px; }
+  .stage { gap: 2px; padding: 4px 12px; }
+  .art { width: min(100%, 22dvh); }
+  canvas { display: none; }
+  .controls button { width: 34px; height: 34px; font-size: 18px; }
+  .controls .play { width: 44px; height: 44px; font-size: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

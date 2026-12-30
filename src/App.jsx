@@ -2,19 +2,21 @@ import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 // MP3 files public/music/ folder me rakho
+const UPLOAD_IMG = "https://images.unsplash.com/photo-1614613534508-65cbf2c3a4f7?auto=format&fit=crop&w=600&q=80";
 const SONGS = [
   ["Mi-Amor", "Sharn, 40k & The Paul", "Mi Amor_320(PagalWorld).mp3", "4:43", "#a2ff00", "https://i1.sndcdn.com/artworks-HCf5JiBjqJhAAoUW-nCoqiA-t500x500.jpg"],
-  ["Bhakti", "Arey Dwarpalon", "Y2meta.app - Arey Dwarpalon.mp3", "3:23", "#ff9900", "https://as2.ftcdn.net/v2/jpg/04/76/45/03/1000_F_476450369_oGltx39soOax82McanIAKg1fFChbiTRj.jpg"],
   ["Dard hua", "Acoustic Soul", "Dard - 320Kbps-(Mr-Jat.in).mp3", "2:25", "#ff0037", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2owZOuUc-Q4CXvHTNJQ64cPANEN4BGznKKW1pTSARjVexf-bHwLplERdwmgStWgPgufY&usqp=CAU"],
   ["Ve haniya", "Danny • Romantic Vibes", "Ve Haniya_320(PagalWorld.com.sb).mp3", "4:00", "#00f7ff", "https://i.ytimg.com/vi/7pA-CV9sIeU/maxresdefault.jpg"],
   ["Call aundi", "Yo Yo Honey Singh", "Call Aundi - Zorawar (Yo Yo Honey Singh) 190Kbps.mp3", "3:36", "#6f00ff", "https://i.ytimg.com/vi/OIv0FLrbnGE/maxresdefault.jpg"],
   ["Dakku", "Badshah & Sharvi Yadav", "Daaku - Badshah.mp3", "2:40", "#ff6200", "https://c.saavncdn.com/158/Daaku-Hindi-2024-20240220053613-500x500.jpg"],
+  ["Crazy 4 U", "Kunwarr & Dishant", "Crazy4U.mp3", "2:00", "#00f2ff", "/music/Crazy4U-cover.jpg"],
+  ["Piche Tere", "Kunwarr", "Piche Tere_320(KoshalWorld.Com).mp3", "2:00", "#ff00b3", "/music/PicheTere-cover.svg"],
+  ["Why", "Kunwarr & Dishant", "Why(KoshalWorld.Com).mp3", "2:38", "#b7ff00", "/music/Why-cover.jpg"],
 ].map(([name, artist, file, length, accent, image]) => ({
   name, artist, length, accent, image, url: `/music/${encodeURI(file)}`,
 }));
 
 const SPEEDS = [1, 1.25, 1.5, 0.75];
-const UPLOAD_IMG = "https://images.unsplash.com/photo-1614613534508-65cbf2c3a4f7?auto=format&fit=crop&w=600&q=80";
 
 const load = (key, fallback) => {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
