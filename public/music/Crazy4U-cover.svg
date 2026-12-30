@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#21104c"/><stop offset=".52" stop-color="#7438a8"/><stop offset="1" stop-color="#f05bb4"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffb5ec" stop-opacity=".85"/><stop offset="1" stop-color="#ffb5ec" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="600" rx="44" fill="url(#bg)"/><circle cx="300" cy="265" r="245" fill="url(#halo)"/>
+  <path d="M300 408S100 292 100 195c0-70 83-99 200 11 117-110 200-81 200-11 0 97-200 213-200 213Z" fill="#ffb9e8" fill-opacity=".14" stroke="#ffe3fa" stroke-opacity=".65" stroke-width="3"/>
+  <g fill="#fff0fb"><path d="m103 107 6 16 16 6-16 6-6 16-6-16-16-6 16-6Z"/><path d="m485 121 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z"/><circle cx="151" cy="283" r="4"/><circle cx="462" cy="285" r="4"/></g>
+  <text x="300" y="292" fill="#fff" font-family="Arial,sans-serif" font-size="82" font-weight="900" text-anchor="middle">CRAZY</text>
+  <text x="300" y="374" fill="#fff0fb" font-family="Arial,sans-serif" font-size="58" font-weight="300" letter-spacing="12" text-anchor="middle">4 U</text>
+  <text x="300" y="475" fill="#ffe3fa" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="9" text-anchor="middle">KUNWARR · DISHANT</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs><linearGradient id="sky" y2="1"><stop stop-color="#182e67"/><stop offset=".5" stop-color="#547fb0"/><stop offset="1" stop-color="#f3b987"/></linearGradient><radialGradient id="moon"><stop stop-color="#fff5ce"/><stop offset="1" stop-color="#fff5ce" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="600" rx="44" fill="url(#sky)"/><circle cx="437" cy="170" r="135" fill="url(#moon)"/><circle cx="437" cy="170" r="48" fill="#fff3d4"/>
+  <g fill="#fff3d4"><circle cx="100" cy="104" r="3"/><circle cx="198" cy="166" r="2"/><circle cx="296" cy="92" r="3"/><circle cx="532" cy="285" r="2"/><circle cx="153" cy="265" r="2"/></g>
+  <path d="M0 380 130 260l73 81 112-132 107 141 75-83 103 104v229H0Z" fill="#263d63"/><path d="m0 433 151-101 91 75 105-85 115 102 73-47 65 40v190H0Z" fill="#17283e"/>
+  <path d="M0 465q150-40 300 0t300 0" fill="none" stroke="#ffd7b1" stroke-opacity=".6" stroke-width="3"/>
+  <text x="300" y="430" fill="#fff8e9" font-family="Georgia,serif" font-size="70" font-style="italic" text-anchor="middle">Ve Haniya</text>
+  <text x="300" y="477" fill="#ffe0bf" font-family="Arial,sans-serif" font-size="16" letter-spacing="11" text-anchor="middle">A ROMANTIC NIGHT</text>
+</svg>

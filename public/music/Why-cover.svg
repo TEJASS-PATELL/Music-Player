@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102a24"/><stop offset=".58" stop-color="#38754b"/><stop offset="1" stop-color="#c5d64d"/></linearGradient><radialGradient id="orb"><stop stop-color="#edff9d" stop-opacity=".85"/><stop offset="1" stop-color="#d8f56a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="600" rx="44" fill="url(#bg)"/><circle cx="300" cy="295" r="242" fill="url(#orb)"/>
+  <path d="M110 486a218 218 0 1 1 380-20" fill="none" stroke="#e9f88d" stroke-opacity=".42" stroke-width="2" stroke-dasharray="3 12"/>
+  <g fill="#f3ffb2"><circle cx="122" cy="227" r="5"/><circle cx="468" cy="177" r="4"/><circle cx="433" cy="427" r="6"/><circle cx="191" cy="477" r="3"/></g>
+  <text x="300" y="385" fill="#f7ffd9" font-family="Georgia,serif" font-size="306" font-weight="700" text-anchor="middle">?</text>
+  <text x="300" y="463" fill="#fff" font-family="Arial,sans-serif" font-size="62" font-weight="900" letter-spacing="9" text-anchor="middle">WHY</text>
+  <text x="300" y="509" fill="#eaffad" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="10" text-anchor="middle">KUNWARR · DISHANT</text>
+</svg>

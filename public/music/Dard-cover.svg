@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#11131c"/><stop offset=".62" stop-color="#38202b"/><stop offset="1" stop-color="#a42f49"/></linearGradient><linearGradient id="rain" y2="1"><stop stop-color="#ff9aab" stop-opacity="0"/><stop offset="1" stop-color="#ff9aab" stop-opacity=".7"/></linearGradient></defs>
+  <rect width="600" height="600" rx="44" fill="url(#bg)"/><path d="M40 0v270M98 0v170M164 0v240M223 0v145M495 0v185M552 0v250" stroke="url(#rain)" stroke-width="2"/>
+  <path d="M0 416Q150 390 300 425t300-8v183H0Z" fill="#180f19" opacity=".8"/><path d="M0 452q80-18 160 0t160 0 160 0 160 0" fill="none" stroke="#f97791" stroke-opacity=".6" stroke-width="3"/>
+  <path d="M300 119c-48 61-70 90-70 126a70 70 0 0 0 140 0c0-36-22-65-70-126Z" fill="#c64560" fill-opacity=".22" stroke="#ffa5b4" stroke-opacity=".7" stroke-width="3"/>
+  <text x="300" y="307" fill="#fff2f3" font-family="Georgia,serif" font-size="74" font-style="italic" text-anchor="middle">Dard Hua</text>
+  <text x="300" y="356" fill="#f3a5b1" font-family="Arial,sans-serif" font-size="16" letter-spacing="8" text-anchor="middle">ACOUSTIC SOUL</text>
+  <path d="M228 384h144" stroke="#f3a5b1" stroke-opacity=".55"/>
+</svg>
