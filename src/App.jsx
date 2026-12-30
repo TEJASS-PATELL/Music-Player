@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
-// MP3 files public/music/ folder me rakho
 const UPLOAD_IMG = "https://images.unsplash.com/photo-1614613534508-65cbf2c3a4f7?auto=format&fit=crop&w=600&q=80";
 const SONGS = [
   ["Mi-Amor", "Sharn, 40k & The Paul", "Mi Amor_320(PagalWorld).mp3", "4:43", "#a2ff00", "https://i1.sndcdn.com/artworks-HCf5JiBjqJhAAoUW-nCoqiA-t500x500.jpg"],
@@ -12,7 +11,7 @@ const SONGS = [
   ["Crazy 4 U", "Kunwarr & Dishant", "Crazy4U.mp3", "2:00", "#00f2ff", "/music/Crazy4U-cover.jpg"],
   ["Piche Tere", "Kunwarr", "Piche Tere_320(KoshalWorld.Com).mp3", "2:00", "#ff00b3", "/music/PicheTere-cover.svg"],
   ["Why", "Kunwarr & Dishant", "Why(KoshalWorld.Com).mp3", "2:38", "#b7ff00", "/music/Why-cover.jpg"],
-  ["Nishani", "Rishi Roy", "Nishani-Rishi-Roy.mp3", "2:48", "#3c00ff", "/music/Nishani-cover.svg"],
+  ["Nishani", "Rishi Roy", "Nishani-Rishi-Roy.mp3", "2:48", "#a024ff", "/music/Nishani-cover.svg"],
 ].map(([name, artist, file, length, accent, image]) => ({
   name, artist, length, accent, image, url: `/music/${encodeURI(file)}`,
 }));
