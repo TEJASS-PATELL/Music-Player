@@ -4,6 +4,7 @@ import "./App.css";
 
 const UPLOAD_IMG = heroImage;
 const SONGS = [
+  ["Kangana Tera Ni", "Abeer Arora, Hardbazy", "Kangana Tera Ni (New Version) Abeer Arora Hardbazy Laung Mare Lashkare 2026.mp3", "--:--", "#e7b85c", "/music/KanganaTeraNi-cover.svg"],
   ["Mi-Amor", "Sharn, 40k & The Paul", "Mi Amor_320(PagalWorld).mp3", "4:43", "#e88c9a", "/music/MiAmor-cover.svg"],
   ["Dard hua", "Acoustic Soul", "Dard - 320Kbps-(Mr-Jat.in).mp3", "2:25", "#f16a7d", "/music/Dard-cover.svg"],
   ["Ve haniya", "Danny • Romantic Vibes", "Ve Haniya_320(PagalWorld.com.sb).mp3", "4:00", "#ffd08a", "/music/VeHaniya-cover.svg"],
