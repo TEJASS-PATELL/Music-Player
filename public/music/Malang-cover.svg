@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#091b2c"/><stop offset=".55" stop-color="#155b66"/><stop offset="1" stop-color="#79b2a7"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#d8fff3" stop-opacity=".75"/><stop offset="1" stop-color="#d8fff3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="600" height="600" rx="44" fill="url(#bg)"/>
+  <circle cx="300" cy="220" r="210" fill="url(#glow)"/>
+  <path d="M85 390c95-62 180-82 255-60 70 20 125 12 175-24v294H85Z" fill="#d0eee5" fill-opacity=".12"/>
+  <path d="M125 385c87-35 173-38 258-8 48 17 91 13 129-11" fill="none" stroke="#d8fff3" stroke-opacity=".7" stroke-width="7"/>
+  <g fill="#effff9" opacity=".8"><circle cx="132" cy="133" r="5"/><circle cx="467" cy="155" r="7"/><circle cx="510" cy="278" r="4"/><circle cx="91" cy="271" r="6"/></g>
+  <text x="300" y="450" fill="#effff9" font-family="Georgia,serif" font-size="82" font-weight="700" text-anchor="middle">MALANG</text>
+  <text x="300" y="512" fill="#cde9df" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="12" text-anchor="middle">VED SHARMA</text>
+</svg>

@@ -17,6 +17,9 @@ const SONGS = [
   ["Nafrat", "Darshan Raval", "Nafrat_320(KoshalWorld.Com).mp3", "3:34", "#ef5553", "/music/Nafrat-cover.svg"],
   ["Obsessed", "Riar Saab, Abhijay Sharma", "Obsessed_320(KoshalWorld.Com).mp3", "3:10", "#ffa373", "/music/Obsessed-cover.svg"],
   ["SOFTLY", "Karan Aujla", "SOFTLY_320(KoshalWorld.Com).mp3", "2:35", "#7db6cf", "/music/Softly-cover.svg"],
+  ["Barbaad", "Jubin Nautiyal", "Barbaad_320(KoshalWorld.Com).mp3", "--:--", "#e65157", "/music/Barbaad-cover.svg"],
+  ["Brown Rang", "Yo Yo Honey Singh", "Brown Rang - Yo Yo Honey Singh.mp3", "--:--", "#d18a45", "/music/BrownRang-cover.svg"],
+  ["Malang", "Ved Sharma", "Malang Title Track - Ved Sharma (DJJOhAL.Com).mp3", "--:--", "#54a7b8", "/music/Malang-cover.svg"],
 ].map(([name, artist, file, length, accent, image]) => ({
   id: file,
   name,
