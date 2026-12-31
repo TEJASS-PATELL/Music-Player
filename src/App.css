@@ -54,7 +54,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; bo
 .controls .active { color: var(--accent); }
 .controls .active::after { content: ""; position: absolute; bottom: 3px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
 
-.extras { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.extras { display: flex; align-items: center; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 8px; }
 .extras > button:first-child { font-size: 20px; color: var(--soft); }
 .extras input { max-width: 140px; }
 .pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background .2s, border-color .2s; }
