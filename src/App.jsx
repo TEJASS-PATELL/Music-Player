@@ -14,9 +14,9 @@ const SONGS = [
   ["Piche Tere", "Kunwarr", "Piche Tere_320(KoshalWorld.Com).mp3", "2:00", "#ffd99e", "/music/PicheTere-cover.svg"],
   ["Why", "Kunwarr & Dishant", "Why(KoshalWorld.Com).mp3", "2:38", "#d8ef69", "/music/Why-cover.svg"],
   ["Nishani", "Rishi Roy", "Nishani-Rishi-Roy.mp3", "2:48", "#c5a3f6", "/music/Nishani-cover.svg"],
-  ["Nafrat", "Downloaded track", "Nafrat_320(KoshalWorld.Com).mp3", "3:34", "#ef5553", "/music/Nafrat-cover.svg"],
-  ["Obsessed", "Downloaded track", "Obsessed_320(KoshalWorld.Com).mp3", "3:10", "#ffa373", "/music/Obsessed-cover.svg"],
-  ["SOFTLY", "Downloaded track", "SOFTLY_320(KoshalWorld.Com).mp3", "2:35", "#7db6cf", "/music/Softly-cover.svg"],
+  ["Nafrat", "Darshan Raval", "Nafrat_320(KoshalWorld.Com).mp3", "3:34", "#ef5553", "/music/Nafrat-cover.svg"],
+  ["Obsessed", "Riar Saab, Abhijay Sharma", "Obsessed_320(KoshalWorld.Com).mp3", "3:10", "#ffa373", "/music/Obsessed-cover.svg"],
+  ["SOFTLY", "Karan Aujla", "SOFTLY_320(KoshalWorld.Com).mp3", "2:35", "#7db6cf", "/music/Softly-cover.svg"],
 ].map(([name, artist, file, length, accent, image]) => ({
   id: file,
   name,
@@ -30,6 +30,7 @@ const SONGS = [
 
 const SPEEDS = [1, 1.25, 1.5, 0.75];
 const SLEEP_PRESETS = [0, 15, 30, 60];
+const randomIndex = (max) => Math.floor(Math.random() * max);
 
 const load = (key, fallback) => {
   try {
@@ -87,6 +88,8 @@ export default function App() {
   const [repeat, setRepeat] = useState(() => load("rhythm_repeat", 0)); // 0 off, 1 all, 2 one
   const [speed, setSpeed] = useState(0);
   const [liked, setLiked] = useState(() => load("rhythm_liked", []));
+  const [offlineTracks, setOfflineTracks] = useState([]);
+  const [savingTrack, setSavingTrack] = useState("");
   const [tab, setTab] = useState("all"); // "all" | "liked"
   const [query, setQuery] = useState("");
   const [playlistOpen, setPlaylistOpen] = useState(false);
@@ -97,6 +100,7 @@ export default function App() {
   const song = songs[current] || songs[0];
   const isLiked = liked.includes(song.id);
   const displayVol = muted ? 0 : volume;
+  const sleepTimerActive = sleepLeft > 0;
 
   const showToast = (msg) => {
     setToast(msg);
@@ -104,17 +108,23 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(""), 2000);
   };
 
-  // Ensure Remixicon stylesheet loads once if not already in index.html
+  // Restore offline track indicators from the service worker cache.
   useEffect(() => {
-    const id = "remixicon-cdn";
-    if (!document.getElementById(id) && !document.querySelector('link[href*="remixicon"]')) {
-      const link = document.createElement("link");
-      link.id = id;
-      link.rel = "stylesheet";
-      link.href = "https://cdn.jsdelivr.net/npm/remixicon@4.9.1/fonts/remixicon.css";
-      document.head.appendChild(link);
-    }
-  }, []);
+    if (!("caches" in window)) return;
+    let active = true;
+    caches.open("rhythm-offline-v1").then(async (cache) => {
+      const keys = await cache.keys();
+      const cachedUrls = new Set(keys.map((request) => request.url));
+      if (active) {
+        setOfflineTracks(songs
+          .filter((track) => cachedUrls.has(new URL(track.url, window.location.href).href))
+          .map((track) => track.id));
+      }
+    }).catch((cacheError) => {
+      console.error("Could not read offline songs:", cacheError);
+    });
+    return () => { active = false; };
+  }, [songs]);
 
   // Cleanup Blob URLs & AudioContext on unmount
   useEffect(() => {
@@ -130,15 +140,19 @@ export default function App() {
   const play = () => {
     if (!audio.current) return;
     if (!graph.current) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (AudioCtx) {
-        const ctx = new AudioCtx();
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 128;
-        analyser.smoothingTimeConstant = 0.82;
-        ctx.createMediaElementSource(audio.current).connect(analyser);
-        analyser.connect(ctx.destination);
-        graph.current = { ctx, analyser };
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const analyser = ctx.createAnalyser();
+          analyser.fftSize = 128;
+          analyser.smoothingTimeConstant = 0.82;
+          ctx.createMediaElementSource(audio.current).connect(analyser);
+          analyser.connect(ctx.destination);
+          graph.current = { ctx, analyser };
+        }
+      } catch (audioContextError) {
+        console.warn("Audio visualizer is unavailable:", audioContextError);
       }
     }
     if (graph.current?.ctx.state === "suspended") {
@@ -172,7 +186,7 @@ export default function App() {
   const next = () => {
     const n = songs.length;
     if (n <= 1) return go(0);
-    const step = shuffle ? 1 + Math.floor(Math.random() * (n - 1)) : 1;
+    const step = shuffle ? 1 + randomIndex(n - 1) : 1;
     go((current + step) % n);
   };
 
@@ -261,6 +275,37 @@ export default function App() {
     e.target.value = "";
   };
 
+  const toggleOffline = async (track) => {
+    if (!("caches" in window)) {
+      showToast("Is browser me offline save support nahi hai.");
+      return;
+    }
+    const url = new URL(track.url, window.location.href).href;
+    setSavingTrack(track.id);
+    try {
+      const cache = await caches.open("rhythm-offline-v1");
+      if (offlineTracks.includes(track.id)) {
+        await cache.delete(url);
+        setOfflineTracks((saved) => saved.filter((id) => id !== track.id));
+        showToast("Offline copy removed");
+      } else {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`Song request failed (${response.status})`);
+        await cache.put(url, response);
+        const imageUrl = new URL(track.image, window.location.href).href;
+        const imageResponse = await fetch(imageUrl);
+        if (imageResponse.ok) await cache.put(imageUrl, imageResponse);
+        setOfflineTracks((saved) => [...saved, track.id]);
+        showToast("Song offline ke liye save ho gaya");
+      }
+    } catch (cacheError) {
+      console.error("Could not save offline song:", cacheError);
+      showToast("Offline save nahi hua. Storage ya internet check karein.");
+    } finally {
+      setSavingTrack("");
+    }
+  };
+
   const removeSong = (e, idx) => {
     e.stopPropagation();
     const target = songs[idx];
@@ -292,7 +337,7 @@ export default function App() {
 
   // Sleep timer countdown
   useEffect(() => {
-    if (sleepLeft <= 0) return;
+    if (!sleepTimerActive) return;
     const id = setInterval(() => {
       setSleepLeft((sec) => {
         if (sec <= 1) {
@@ -304,11 +349,11 @@ export default function App() {
       });
     }, 1000);
     return () => clearInterval(id);
-  }, [sleepLeft > 0]);
+  }, [sleepTimerActive]);
 
   // Media Session metadata & position state
   useEffect(() => {
-    if ("mediaSession" in navigator) {
+    if ("mediaSession" in navigator && "MediaMetadata" in window) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: song.name,
         artist: song.artist,
@@ -329,25 +374,28 @@ export default function App() {
         /* ignore unsupported state */
       }
     }
-  }, [duration, speed, playing]);
+  }, [duration, speed, time, playing]);
 
   // Keep latest handlers in ref so global listeners attach ONCE
-  handlersRef.current = {
-    play,
-    pause: () => audio.current?.pause(),
-    toggle,
-    prev,
-    next,
-    seek,
-    toggleMute: () => setMuted((m) => !m),
-    toggleShuffle,
-    cycleRepeat,
-    toggleLike,
-    changeVolume,
-    volume,
-    playlistOpen,
-    setPlaylistOpen,
-  };
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- Refresh these callbacks without reattaching the global listeners.
+  useEffect(() => {
+    handlersRef.current = {
+      play,
+      pause: () => audio.current?.pause(),
+      toggle,
+      prev,
+      next,
+      seek,
+      toggleMute: () => setMuted((m) => !m),
+      toggleShuffle,
+      cycleRepeat,
+      toggleLike,
+      changeVolume,
+      volume,
+      playlistOpen,
+      setPlaylistOpen,
+    };
+  });
 
   // Global keyboard shortcuts + lock-screen controls (runs once)
   useEffect(() => {
@@ -467,6 +515,7 @@ export default function App() {
       <audio
         ref={audio}
         src={song.url}
+        preload="metadata"
         onPlay={() => {
           setPlaying(true);
           setError("");
@@ -670,6 +719,18 @@ export default function App() {
                         onClick={(e) => removeSong(e, i)}
                       >
                         <i className="ri-delete-bin-line" />
+                      </button>
+                    )}
+                    {!s.isUpload && (
+                      <button
+                        type="button"
+                        className={`offline-save ${offlineTracks.includes(s.id) ? "saved" : ""}`}
+                        aria-label={offlineTracks.includes(s.id) ? `Remove ${s.name} offline copy` : `Save ${s.name} for offline`}
+                        title={offlineTracks.includes(s.id) ? "Remove offline copy" : "Save for offline"}
+                        disabled={savingTrack === s.id}
+                        onClick={() => toggleOffline(s)}
+                      >
+                        <i className={savingTrack === s.id ? "ri-loader-4-line" : offlineTracks.includes(s.id) ? "ri-check-line" : "ri-download-line"} />
                       </button>
                     )}
                     {i === current && playing ? (
