@@ -25,7 +25,6 @@ const SONGS = [
   accent,
   image,
   url: `/music/${encodeURIComponent(file)}`,
-  isUpload: false,
 }));
 
 const SPEEDS = [1, 1.25, 1.5, 0.75];
@@ -69,7 +68,6 @@ export default function App() {
   const canvas = useRef(null);
   const graph = useRef(null);
   const autoplay = useRef(false);
-  const blobUrls = useRef([]);
   const activeRowRef = useRef(null);
   const toastTimer = useRef(null);
   const handlersRef = useRef({});
@@ -128,11 +126,10 @@ export default function App() {
     return () => { active = false; };
   }, [songs]);
 
-  // Cleanup Blob URLs & AudioContext on unmount
+  // Cleanup AudioContext on unmount
   useEffect(() => {
     return () => {
       clearTimeout(toastTimer.current);
-      blobUrls.current.forEach((url) => URL.revokeObjectURL(url));
       if (graph.current?.ctx && graph.current.ctx.state !== "closed") {
         graph.current.ctx.close().catch(() => {});
       }
@@ -161,7 +158,7 @@ export default function App() {
       graph.current.ctx.resume().catch(() => {});
     }
     audio.current.play().catch((e) => {
-      if (e.name !== "AbortError") setError("Song load nahi hua. public/music me file check karo.");
+      if (e.name !== "AbortError") setError("Couldn't play this song. Check your connection or audio source.");
     });
   };
 
@@ -182,7 +179,7 @@ export default function App() {
     setDuration(0);
     setError("");
     setCurrent(i);
-    if (!songs[i].isUpload) save("rhythm_current", i);
+    save("rhythm_current", i);
   };
 
   const next = () => {
@@ -251,35 +248,9 @@ export default function App() {
     save("rhythm_volume", clamped);
   };
 
-  const addFiles = (e) => {
-    const files = [...e.target.files];
-    if (!files.length) return;
-    const colors = ["#74f9ff", "#ff9de2", "#d4ff66", "#ffd166"];
-    const added = files.map((f, i) => {
-      const url = URL.createObjectURL(f);
-      blobUrls.current.push(url);
-      return {
-        id: `upload-${Date.now()}-${i}-${f.name}`,
-        name: f.name.replace(/\.[^.]+$/, ""),
-        artist: "Device se added",
-        length: "--:--",
-        accent: colors[i % colors.length],
-        image: UPLOAD_IMG,
-        url,
-        isUpload: true,
-      };
-    });
-    const nextIndex = songs.length;
-    setSongs((prevSongs) => [...prevSongs, ...added]);
-    autoplay.current = true;
-    setCurrent(nextIndex);
-    showToast(`${files.length} song${files.length > 1 ? "s" : ""} added`);
-    e.target.value = "";
-  };
-
   const toggleOffline = async (track) => {
     if (!("caches" in window)) {
-      showToast("Is browser me offline save support nahi hai.");
+      showToast("Offline saving is not supported in this browser.");
       return;
     }
     const url = new URL(track.url, window.location.href).href;
@@ -298,30 +269,14 @@ export default function App() {
         const imageResponse = await fetch(imageUrl);
         if (imageResponse.ok) await cache.put(imageUrl, imageResponse);
         setOfflineTracks((saved) => [...saved, track.id]);
-        showToast("Song offline ke liye save ho gaya");
+        showToast("Song saved for offline listening.");
       }
     } catch (cacheError) {
       console.error("Could not save offline song:", cacheError);
-      showToast("Offline save nahi hua. Storage ya internet check karein.");
+      showToast("Couldn't save the song offline. Check your storage or connection.");
     } finally {
       setSavingTrack("");
     }
-  };
-
-  const removeSong = (e, idx) => {
-    e.stopPropagation();
-    const target = songs[idx];
-    if (!target?.isUpload) return;
-    URL.revokeObjectURL(target.url);
-    blobUrls.current = blobUrls.current.filter((u) => u !== target.url);
-    setSongs((prevSongs) => prevSongs.filter((_, i) => i !== idx));
-    if (idx < current) {
-      setCurrent((c) => c - 1);
-    } else if (idx === current) {
-      autoplay.current = false;
-      setCurrent((c) => Math.max(0, Math.min(c, songs.length - 2)));
-    }
-    showToast("Song removed");
   };
 
   // Autoplay when song changes
@@ -530,7 +485,7 @@ export default function App() {
           setSongs((all) => all.map((s) => (s.url === song.url ? { ...s, length: fmt(d) } : s)));
         }}
         onEnded={ended}
-        onError={() => setError("Ye track available nahi hai.")}
+        onError={() => setError("This track is unavailable.")}
       />
 
       {toast && (
@@ -544,10 +499,6 @@ export default function App() {
           <i className="ri-sound-module-line" /> rhythm
         </div>
         <div className="header-actions">
-          <label className="add">
-            <i className="ri-add-line" /> Add songs
-            <input type="file" accept="audio/*" multiple hidden onChange={addFiles} />
-          </label>
           <button
             type="button"
             className={`playlist-toggle ${playlistOpen ? "active" : ""}`}
@@ -703,7 +654,7 @@ export default function App() {
             <input
               className="search"
               type="search"
-              placeholder="Search song ya artist"
+              placeholder="Search songs or artists"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -730,29 +681,16 @@ export default function App() {
                     </span>
                   </button>
                   <div className="row-right">
-                    {s.isUpload && (
-                      <button
-                        type="button"
-                        className="row-del"
-                        aria-label={`Remove ${s.name}`}
-                        title="Remove song"
-                        onClick={(e) => removeSong(e, i)}
-                      >
-                        <i className="ri-delete-bin-line" />
-                      </button>
-                    )}
-                    {!s.isUpload && (
-                      <button
-                        type="button"
-                        className={`offline-save ${offlineTracks.includes(s.id) ? "saved" : ""}`}
-                        aria-label={offlineTracks.includes(s.id) ? `Remove ${s.name} offline copy` : `Save ${s.name} for offline`}
-                        title={offlineTracks.includes(s.id) ? "Remove offline copy" : "Save for offline"}
-                        disabled={savingTrack === s.id}
-                        onClick={() => toggleOffline(s)}
-                      >
-                        <i className={savingTrack === s.id ? "ri-loader-4-line" : offlineTracks.includes(s.id) ? "ri-check-line" : "ri-download-line"} />
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      className={`offline-save ${offlineTracks.includes(s.id) ? "saved" : ""}`}
+                      aria-label={offlineTracks.includes(s.id) ? `Remove ${s.name} offline copy` : `Save ${s.name} for offline`}
+                      title={offlineTracks.includes(s.id) ? "Remove offline copy" : "Save for offline"}
+                      disabled={savingTrack === s.id}
+                      onClick={() => toggleOffline(s)}
+                    >
+                      <i className={savingTrack === s.id ? "ri-loader-4-line" : offlineTracks.includes(s.id) ? "ri-check-line" : "ri-download-line"} />
+                    </button>
                     {i === current && playing ? (
                       <span className="eq" aria-hidden="true">
                         <b />
@@ -769,8 +707,8 @@ export default function App() {
             {!list.length && (
               <li className="empty">
                 {tab === "liked" && !query
-                  ? "Abhi koi liked song nahi hai. Heart icon dabake add karo."
-                  : "Koi song nahi mila. Search ya filter badal ke dekho."}
+                  ? "You haven't liked any songs yet. Tap the heart icon to add one."
+                  : "No songs found. Try a different search or filter."}
               </li>
             )}
           </ul>
