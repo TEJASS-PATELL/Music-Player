@@ -1,5 +1,5 @@
 const CACHE_NAME = "rhythm-offline-v1";
-const APP_SHELL = ["/", "/favicon.svg", "/icons.svg", "/manifest.webmanifest"];
+const APP_SHELL = ["/", "/icon.svg", "/icons.svg", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
