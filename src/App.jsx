@@ -98,6 +98,8 @@ export default function App() {
   const [error, setError] = useState("");
 
   const song = songs[current] || songs[0];
+  const nextIndex = songs.length > 1 ? (current + 1) % songs.length : current;
+  const nextSong = songs[nextIndex] || song;
   const isLiked = liked.includes(song.id);
   const displayVol = muted ? 0 : volume;
   const sleepTimerActive = sleepLeft > 0;
@@ -652,6 +654,24 @@ export default function App() {
               {SPEEDS[speed]}x
             </button>
           </div>
+          <button
+            type="button"
+            className="up-next-card"
+            aria-label={shuffle ? "Play a random next song" : `Play next: ${nextSong.name}`}
+            onClick={() => (shuffle ? next() : go(nextIndex))}
+          >
+            <span className={`up-next-art ${shuffle ? "shuffling" : ""}`}>
+              {shuffle ? <i className="ri-shuffle-line" /> : <img src={nextSong.image} alt="" onError={fallbackImg} />}
+            </span>
+            <span className="up-next-copy">
+              <small>{shuffle ? "SHUFFLE MIX" : "UP NEXT"}</small>
+              <strong>{shuffle ? "Surprise track" : nextSong.name}</strong>
+              <span>{shuffle ? "Tap to pick a random song" : nextSong.artist}</span>
+            </span>
+            <span className="up-next-play" aria-hidden="true">
+              <i className="ri-play-fill" />
+            </span>
+          </button>
         </section>
 
         <aside className={`panel queue ${playlistOpen ? "open" : ""}`} aria-hidden={!playlistOpen}>
