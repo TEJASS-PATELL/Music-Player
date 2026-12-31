@@ -118,7 +118,7 @@ ul::-webkit-scrollbar { display: none; }
   .art { width: min(100%, 320px, 30dvh); min-width: 0; }
   canvas { height: clamp(16px, 4dvh, 40px); }
   .extras input { max-width: 140px; }
-  .extras input { max-width: min(155px, 40vw); }
+  .extras input { max-width: min(140px, 40vw); }
   .queue { top: max(10px, env(safe-area-inset-top)); right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); width: calc(100vw - 20px); }
 }
 
